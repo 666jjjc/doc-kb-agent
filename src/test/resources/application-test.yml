@@ -1,0 +1,26 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:dockb;MODE=MySQL;DATABASE_TO_LOWER=TRUE;CASE_INSENSITIVE_IDENTIFIERS=TRUE;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    open-in-view: false
+  servlet:
+    multipart:
+      max-file-size: 1MB
+      max-request-size: 1MB
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.data.redis.RedisAutoConfiguration
+      - org.springframework.boot.autoconfigure.data.redis.RedisRepositoriesAutoConfiguration
+
+app:
+  upload-dir: ${java.io.tmpdir}/dockb-test-uploads
+  max-file-size-bytes: 65536
+  redis-enabled: false
+  llm:
+    api-key: ""
+    demo-mode: true

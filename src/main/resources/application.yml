@@ -1,0 +1,52 @@
+server:
+  port: 8080
+  servlet:
+    encoding:
+      charset: UTF-8
+      enabled: true
+      force: true
+
+spring:
+  application:
+    name: doc-kb-agent
+  datasource:
+    url: ${MYSQL_URL:jdbc:mysql://127.0.0.1:3306/dockb?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&useSSL=false}
+    username: ${MYSQL_USER:dockb}
+    password: ${MYSQL_PASSWORD:dockb}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: Asia/Shanghai
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 21MB
+  data:
+    redis:
+      host: ${REDIS_HOST:127.0.0.1}
+      port: ${REDIS_PORT:6379}
+      timeout: 2s
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+
+app:
+  upload-dir: ${UPLOAD_DIR:./data/uploads}
+  max-file-size-bytes: 20971520
+  redis-enabled: ${REDIS_ENABLED:true}
+  chunk-size: 700
+  chunk-overlap: 80
+  retrieval-top-k: 5
+  max-tool-rounds: 6
+  history-limit: 16
+  llm:
+    base-url: ${LLM_BASE_URL:https://api.openai.com/v1}
+    api-key: ${LLM_API_KEY:}
+    model: ${LLM_MODEL:gpt-4o-mini}
+    demo-mode: ${LLM_DEMO_MODE:false}
+    timeout-seconds: 60

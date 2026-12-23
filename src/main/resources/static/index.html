@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>文档知识库 Agent</title>
+    <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<header class="topbar">
+    <h1>文档知识库 Agent</h1>
+    <span id="modeBadge" class="badge">演示模式</span>
+</header>
+<main class="layout">
+    <aside class="panel sidebar">
+        <section>
+            <h2>上传文档</h2>
+            <form id="uploadForm" class="upload-form">
+                <input id="fileInput" type="file" accept=".pdf,.docx,.md,.markdown,.txt">
+                <button type="submit">上传</button>
+            </form>
+            <p id="uploadError" class="error" hidden></p>
+        </section>
+        <section>
+            <h2>文档列表</h2>
+            <ul id="documentList" class="doc-list"></ul>
+        </section>
+    </aside>
+    <section class="panel chat">
+        <div id="messages" class="messages"></div>
+        <form id="chatForm" class="composer">
+            <input id="questionInput" type="text" autocomplete="off" placeholder="输入问题">
+            <button type="submit">发送</button>
+        </form>
+        <p id="chatError" class="error" hidden></p>
+    </section>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>
